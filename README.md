@@ -1,0 +1,52 @@
+# agent-tools
+
+Small tools and skills for working with AI coding agents. No dependencies, no accounts.
+
+| | What it does |
+|---|---|
+| [tools/model-usage](tools/model-usage/model-usage.mjs) | Counts what each AI model did for you in Claude Code, and what it would cost at list price |
+| [skills/model-usage](skills/model-usage/SKILL.md) | Lets Claude Code run the counter and explain the result |
+
+## Count your own split
+
+```bash
+npx github:TomStoryAI/agent-tools
+```
+
+You need [Node](https://nodejs.org) 20 or newer and a Claude Code history on your computer. Example:
+
+```text
+DeepSeek  ████████████████████████████    93 % of answers, 17 % of price
+Claude    ██                              7 % of answers, 83 % of price
+
+15270 answers, $197.57 at API list prices. Not an invoice.
+```
+
+Above that you get a table with every model. Options: `--json`, `--out result.json` and
+`--until 2026-12-23T18:00:00Z`.
+
+### Good to know
+
+- **Private:** it only reads `~/.claude/projects` on your computer and sends nothing anywhere. It
+  prints totals, no prompts and no project names.
+- **List prices, not your bill.** Subscriptions and discounts are not included. Prices were read on
+  December 23, 2026 from [DeepSeek](https://api-docs.deepseek.com/quick_start/pricing/) and
+  [Anthropic](https://platform.claude.com/docs/en/about-claude/pricing). DeepSeek's peak hours count
+  double.
+- **An answer** is one reply of the model. One task usually takes many.
+- Models without a known price are counted and shown as `unknown`. Pull requests with prices are
+  welcome: they are at the top of `model-usage.mjs`.
+
+## Use the skill
+
+Copy `skills/model-usage` into `~/.claude/skills/` and ask Claude Code something like "how much of my
+work does each model do?".
+
+## Tests
+
+```bash
+npm test
+```
+
+Made for [Deep Build Lab](https://www.youtube.com/@deepbuildlab). Unofficial. Not affiliated with
+DeepSeek or Anthropic. MIT license.

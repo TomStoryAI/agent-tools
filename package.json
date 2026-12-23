@@ -1,0 +1,19 @@
+{
+  "name": "agent-tools",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Small tools and skills for working with AI coding agents",
+  "license": "MIT",
+  "repository": "github:TomStoryAI/agent-tools",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "agent-tools": "tools/model-usage/model-usage.mjs"
+  },
+  "scripts": {
+    "usage": "node tools/model-usage/model-usage.mjs",
+    "test": "node --test"
+  }
+}
