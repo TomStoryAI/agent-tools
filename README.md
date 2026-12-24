@@ -6,7 +6,7 @@ Small tools and skills for working with AI coding agents. No dependencies.
 |---|---|
 | [tools/model-usage](tools/model-usage/model-usage.mjs) | Counts what each AI model did for you in Claude Code, and what it would cost at list price |
 | [skills/model-usage](skills/model-usage/SKILL.md) | Lets Claude Code run the counter and explain the result |
-| [skills/switch-provider](skills/switch-provider/SKILL.md) | Switches Claude Code between Claude and DeepSeek (Windows) |
+| [skills/deepseek-setup](skills/deepseek-setup/SKILL.md) | Adds a `deepseek` command that starts Claude Code with DeepSeek, then deletes itself |
 
 ## Count your own split
 
@@ -43,19 +43,25 @@ Above that you get a table with every model. Options: `--json`, `--out result.js
 Copy `skills/model-usage` into `~/.claude/skills/` and ask Claude Code something like "how much of my
 work does each model do?".
 
-## Switch between Claude and DeepSeek
+## Add a `deepseek` command
 
-Windows only. You need a [DeepSeek API key](https://platform.deepseek.com/api_keys).
+You need Claude Code and a [DeepSeek API key](https://platform.deepseek.com/api_keys). Copy
+`skills/deepseek-setup` into `~/.claude/skills/` and type `/deepseek-setup` in Claude Code. Or run
+`install.ps1` (Windows) or `install.sh` (macOS, Linux, WSL) from that folder yourself.
 
-1. Copy `skills/switch-provider` into `~/.claude/skills/`.
-2. Copy `deepseek.cmd` from that folder into a folder on your `PATH`, for example `~/.local/bin`.
+It asks for your key, checks that DeepSeek answers and then deletes the installed skill, because you no
+longer need it:
 
-Then `claude` starts Claude and `deepseek` starts DeepSeek, both in Claude Code. Inside a session,
-`/switch-provider deepseek` or `/switch-provider claude` opens a new window with a copy of the
-conversation.
+```bash
+claude                                 # Claude Code with Claude, as before
+deepseek                               # Claude Code with DeepSeek
+deepseek --continue --fork-session     # take the last conversation along
+deepseek -p "Review the last commit"   # one question, also from inside a Claude session
+```
 
-- **Your key** is asked for once and stored encrypted for your Windows account.
-- **Resuming sends the whole conversation to the other provider.** Add `fresh` to start without it.
+- **Your key** is encrypted for your account on Windows. On macOS and Linux it is a plain text file that
+  only you can read.
+- **`--continue` sends the whole conversation to the other provider.**
 - DeepSeek runs at maximum effort, as its
   [guide](https://api-docs.deepseek.com/quick_start/agent_integrations/claude_code) recommends.
 
