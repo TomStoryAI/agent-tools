@@ -30,7 +30,11 @@ if ($LASTEXITCODE -ne 0 -or $answer -notmatch '(?m)^\W*OK\W*$') {
 
 # Delete only the installed skill, never a checkout or a linked folder.
 $skill = Join-Path $claudeHome 'skills\deepseek-setup'
-if ($PSScriptRoot -eq $skill -and -not ((Get-Item $skill).Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+# Compare short paths: the same folder can be written as C:\Users\RUNNER~1 or C:\Users\runneradmin.
+$fso = New-Object -ComObject Scripting.FileSystemObject
+if ((Test-Path $skill) -and
+    $fso.GetFolder($PSScriptRoot).ShortPath -eq $fso.GetFolder($skill).ShortPath -and
+    -not ((Get-Item $skill).Attributes -band [IO.FileAttributes]::ReparsePoint)) {
     Set-Location $env:USERPROFILE
     Remove-Item $skill -Recurse -Force
     Write-Host 'The setup skill has deleted itself.'
