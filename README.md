@@ -1,11 +1,12 @@
 # agent-tools
 
-Small tools and skills for working with AI coding agents. No dependencies, no accounts.
+Small tools and skills for working with AI coding agents. No dependencies.
 
 | | What it does |
 |---|---|
 | [tools/model-usage](tools/model-usage/model-usage.mjs) | Counts what each AI model did for you in Claude Code, and what it would cost at list price |
 | [skills/model-usage](skills/model-usage/SKILL.md) | Lets Claude Code run the counter and explain the result |
+| [skills/switch-provider](skills/switch-provider/SKILL.md) | Switches Claude Code between Claude and DeepSeek (Windows) |
 
 ## Count your own split
 
@@ -41,6 +42,22 @@ Above that you get a table with every model. Options: `--json`, `--out result.js
 
 Copy `skills/model-usage` into `~/.claude/skills/` and ask Claude Code something like "how much of my
 work does each model do?".
+
+## Switch between Claude and DeepSeek
+
+Windows only. You need a [DeepSeek API key](https://platform.deepseek.com/api_keys).
+
+1. Copy `skills/switch-provider` into `~/.claude/skills/`.
+2. Copy `deepseek.cmd` from that folder into a folder on your `PATH`, for example `~/.local/bin`.
+
+Then `claude` starts Claude and `deepseek` starts DeepSeek, both in Claude Code. Inside a session,
+`/switch-provider deepseek` or `/switch-provider claude` opens a new window with a copy of the
+conversation.
+
+- **Your key** is asked for once and stored encrypted for your Windows account.
+- **Resuming sends the whole conversation to the other provider.** Add `fresh` to start without it.
+- DeepSeek runs at maximum effort, as its
+  [guide](https://api-docs.deepseek.com/quick_start/agent_integrations/claude_code) recommends.
 
 ## Tests
 
