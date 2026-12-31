@@ -7,7 +7,7 @@ Small tools and skills for working with AI coding agents. No dependencies.
 | [tools/model-usage](tools/model-usage/model-usage.mjs) | Counts what each AI model did for you in Claude Code, and what it would cost at list price |
 | [skills/model-usage](skills/model-usage/SKILL.md) | Lets Claude Code run the counter and explain the result |
 | [skills/switch-provider](skills/switch-provider/SKILL.md) | Switches Claude Code between Claude and DeepSeek (Windows) |
-| [skills/boss-fight](skills/boss-fight/SKILL.md) | Before a merge, you explain the change to your agent. Later it quizzes you again |
+| [skills/boss-fight](skills/boss-fight/SKILL.md) | Before a merge, you explain the change to your agent |
 
 ## Count your own split
 
@@ -67,11 +67,7 @@ for example: "Why do we write *sending* to the database before we post, and not 
 If the answer misses the reason, it explains the point differently and asks something smaller.
 
 Copy `skills/boss-fight` into `.claude/skills/` of a project, or into `~/.claude/skills/` for all of them.
-
-| | |
-|---|---|
-| `/boss-fight` | One question about the change you are about to merge |
-| `/boss-fight rematch` | Three questions about changes that are already merged |
+Then type `/boss-fight` before you merge.
 
 - **It is not a lock.** It is an instruction for the agent, and you can always merge yourself.
 - **It checks one point, not everything.** It does not replace a code review.
